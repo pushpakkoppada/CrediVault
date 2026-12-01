@@ -1,0 +1,59 @@
+{
+  "dataset": "UCI Credit Approval (crx.data)",
+  "feature_names_are_anonymized": true,
+  "features": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15"
+  ],
+  "instances": 690,
+  "limitations": "Single deterministic holdout on a small historical dataset; results are educational and not evidence for current lending policy or real applicants.",
+  "metrics": {
+    "accuracy": 0.891304,
+    "confusion_matrix_rows_actual_columns_predicted": {
+      "+": {
+        "+": 51,
+        "-": 10
+      },
+      "-": {
+        "+": 5,
+        "-": 72
+      }
+    },
+    "f1_positive_class_plus": 0.871795,
+    "precision_positive_class_plus": 0.910714,
+    "recall_positive_class_plus": 0.836066
+  },
+  "missing_value_token": "? (ignored for the affected feature likelihood)",
+  "model": "Categorical Naive Bayes, Laplace alpha=1.0",
+  "preprocessing": "Missing '?' values are omitted per feature; numeric-valued columns are inferred on training data and quartile-binned using training-only cut points; categorical values are kept as tokens.",
+  "source": "https://archive.ics.uci.edu/dataset/27/credit+approval",
+  "split": {
+    "method": "stratified holdout",
+    "seed": 2762026,
+    "test_fraction": 0.2,
+    "test_instances": 138,
+    "train_fraction": 0.8,
+    "train_instances": 552
+  },
+  "test_class_counts": {
+    "+": 61,
+    "-": 77
+  },
+  "training_class_counts": {
+    "+": 246,
+    "-": 306
+  }
+}

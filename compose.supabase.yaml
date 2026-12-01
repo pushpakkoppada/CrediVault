@@ -1,0 +1,23 @@
+# Run FastAPI against the Supabase PostgreSQL database without starting local PostgreSQL.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: ${POSTGRES_HOST:?Set the Supabase session-pooler host in the env file}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:?Set the Supabase session-pooler username in the env file}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the Supabase database password in the env file}
+      POSTGRES_SSLMODE: ${POSTGRES_SSLMODE:-require}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-${GOOGLE_API_KEY:-}}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      DOCUMENT_STORAGE_PATH: /var/lib/credivault/documents
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - credivault_documents:/var/lib/credivault/documents
+
+volumes:
+  credivault_documents:

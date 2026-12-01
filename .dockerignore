@@ -1,0 +1,10 @@
+.git
+.env
+.env.supabase
+.credivault-demo
+.credivault-local
+.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+Open-CrediVault.html

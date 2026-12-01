@@ -1,0 +1,50 @@
+# Local environment files; keep only the templates in version control.
+.env
+.env.*
+!.env.example
+!.env.supabase.example
+
+# Python environments, bytecode, and test/tool caches.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript dependencies and generated build output.
+node_modules/
+frontend/dist/
+coverage/
+
+# Local app state, databases, uploads, and backups.
+.credivault-demo/
+.credivault-local/
+uploads/
+documents/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.bak
+*.backup
+
+# Private key and certificate material.
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated portable bundle and prepared OCR runtime (rebuild with project scripts).
+Open-CrediVault.html
+frontend/public/ocr/

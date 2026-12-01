@@ -1,0 +1,1 @@
+"""CrediVault project foundation."""
